@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>Metin Bölücü | Asu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <script src="easter-eggs.js" defer></script>
+    <style>
+        :root {
+            --paper-card: #fdfcf8;
+            --paper-muted: #efede4;
+            --accent-hover: #2d4635;
+            --accent-soft: #e6ede8;
+            --ok-bg: #e7f2ea;
+            --ok-border: #3b5a45;
+            --ok-text: #213829;
+            --danger-text: #a31c1c;
+            --danger-bg: #fbeaea;
+            --ease-out: cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        html {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            overscroll-behavior: none;
+            accent-color: var(--accent-color);
+        }
+
+        body {
+            overflow-x: clip;
+        }
+
+        .container {
+            max-width: 1040px;
+            padding-bottom: 110px;
+        }
+
+        .splitter-hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .splitter-hero h1 {
+            font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .splitter-hero p {
+            color: var(--text-light);
+            max-width: 620px;
+            margin: 0 auto 1rem;
+            font-size: 1.0625rem;
+        }
+
+        .splitter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            background: var(--accent-soft);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 0.35rem 0.9rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .splitter-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        .splitter-grid > *,
+        .editorial-card,
+        .field {
+            min-width: 0;
+        }
+
+        @media (min-width: 860px) {
+            .splitter-grid {
+                grid-template-columns: 1.05fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .editorial-card {
+            background: var(--paper-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.35rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-head h2 {
+            font-size: 1.35rem;
+            margin: 0;
+        }
+
+        .head-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            .editorial-card {
+                padding: 1rem;
+            }
+        }
+
+        .stat-item {
+            background: var(--paper-muted);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.55rem 0.5rem;
+            text-align: center;
+        }
+
+        .stat-num {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+        }
+
+        @media (max-width: 520px) {
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field label,
+        fieldset legend {
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        textarea,
+        input[type="text"],
+        select {
+            width: 100%;
+            font-family: var(--font-serif);
+            font-size: max(1rem, 16px);
+            color: var(--text-main);
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.75rem;
+            min-height: 46px;
+            transition: border-color 140ms var(--ease-out);
+        }
+
+        select,
+        input[type="text"] {
+            font-family: var(--font-sans);
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+            line-height: 1.65;
+        }
+
+        textarea:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(59, 90, 69, 0.14);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        fieldset {
+            border: none;
+            margin: 0 0 1rem 0;
+            padding: 0;
+        }
+
+        fieldset legend {
+            margin-bottom: 0.45rem;
+        }
+
+        .segmented {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.35rem;
+            padding: 0.35rem;
+            background: var(--paper-muted);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        @media (min-width: 520px) {
+            .segmented {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .seg-opt {
+            position: relative;
+        }
+
+        .seg-opt input {
+            position: absolute;
+            clip-path: inset(50%);
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .seg-opt label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 0.4rem 0.5rem;
+            border-radius: 4px;
+            font-family: var(--font-sans);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 100ms var(--ease-out);
+        }
+
+        .seg-opt input:checked + label {
+            background: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .seg-opt input:focus-visible + label {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        .seg-opt label:active {
+            transform: scale(0.97);
+        }
+
+        .preset-scroll {
+            display: flex;
+            gap: 0.45rem;
+            overflow-x: auto;
+            padding: 2px 2px 6px 2px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+
+        .chip,
+        .btn {
+            font-family: var(--font-sans);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            min-height: 42px;
+            min-width: 42px;
+            padding: 0.5rem 0.85rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: var(--paper-muted);
+            color: var(--text-main);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 100ms var(--ease-out);
+        }
+
+        .chip {
+            flex: none;
+            border-radius: 999px;
+            min-height: 38px;
+            padding: 0.35rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .chip[aria-pressed="true"] {
+            background: var(--accent-soft);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn:active:not(:disabled),
+        .chip:active {
+            transform: scale(0.97);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .btn-sm {
+            min-height: 38px;
+            padding: 0.4rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .btn:hover:not(:disabled) {
+                border-color: var(--accent-color);
+            }
+            .btn-primary:hover:not(:disabled) {
+                background: var(--accent-hover);
+                border-color: var(--accent-hover);
+            }
+            .chip:hover {
+                border-color: var(--accent-color);
+            }
+        }
+
+        .file-label {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-label input[type="file"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-height: 40px;
+            cursor: pointer;
+        }
+
+        .check-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            flex: none;
+            cursor: pointer;
+        }
+
+        .check-row label {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .progress-box {
+            background: var(--paper-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.45rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--paper-muted);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-color);
+            transition: width 220ms var(--ease-out);
+        }
+
+        .chunks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chunk-card {
+            background: var(--paper-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .chunk-card.is-done {
+            border-color: var(--ok-border);
+            background: #f4f7f4;
+        }
+
+        .chunk-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.65rem;
+        }
+
+        .chunk-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chunk-card.is-done .badge {
+            background: var(--ok-bg);
+            border-color: var(--ok-border);
+            color: var(--ok-text);
+        }
+
+        .chunk-counts {
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            color: var(--text-light);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .chunk-body {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 4px;
+            padding: 0.8rem 0.9rem;
+            font-family: var(--font-serif);
+            font-size: 0.96rem;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 210px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .chunk-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.75rem;
+        }
+
+        .copy-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .copy-button .icon-check { display: none; }
+        .copy-button[data-copied] .icon-copy { display: none; }
+        .copy-button[data-copied] .icon-check { display: inline-flex; }
+        .copy-button[data-copied] {
+            background: var(--ok-bg);
+            border-color: var(--ok-border);
+            color: var(--ok-text);
+        }
+        .copy-button[data-failed] {
+            background: var(--danger-bg);
+            border-color: var(--danger-text);
+            color: var(--danger-text);
+        }
+
+        .copy-tip {
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%) scale(0.95);
+            background: var(--text-main);
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out);
+        }
+
+        .copy-button[data-copied] + .copy-tip,
+        .copy-button[data-failed] + .copy-tip {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.25rem 1.25rem;
+            background: var(--paper-card);
+            border: 1px dashed var(--border-color);
+            border-radius: 6px;
+            color: var(--text-light);
+        }
+
+        .empty-state p {
+            margin: 0.5rem 0 0 0;
+            font-size: 0.95rem;
+        }
+
+        .spritefusion-wrap {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .spritefusion-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: #e8dbb5;
+            color: #2b2b2b;
+            border: 1px solid #c2b48d;
+            border-radius: 4px;
+            padding: 0.5rem 0.9rem;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: transform 150ms var(--ease-out), border-color 150ms var(--ease-out);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .spritefusion-badge:hover {
+                transform: translateY(-1px);
+                border-color: var(--accent-color);
+                border-bottom-color: var(--accent-color);
+            }
+        }
+
+        .spritefusion-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #a31c1c;
+            display: inline-block;
+        }
+
+        .bottom-dock {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 40;
+            background: rgba(253, 252, 248, 0.96);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border-color);
+            padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+        }
+
+        .bottom-dock-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .dock-status {
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-light);
+            font-variant-numeric: tabular-nums;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .sr-only {
+            position: absolute;
+            clip-path: inset(50%);
+            overflow: hidden;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
+            white-space: nowrap;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="logo">
+                <img src="assets/images/favicon.svg" alt="Asu Logo" width="40" height="40">
+                Asu
+            </a>
+            <nav>
+                <a href="index.html">Hakkında</a>
+                <a href="ilginc-bilgiler.html">Çay Hikayesi</a>
+                <a href="karadeniz-turu.html">Karadeniz Turu</a>
+                <a href="metin-bolucu.html" class="active">Metin Bölücü</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="splitter-hero">
+                <h1>Metin Bölücü</h1>
+                <p>Uzun metinleri harf, karakter veya kelime sınırına göre düzenli parçalara ayırın; telefon ve tabletten tek dokunuşla kopyalayıp inceleyin.</p>
+                <span class="splitter-pill" id="hero-summary-pill">0 parça hazır</span>
+            </section>
+
+            <div class="splitter-grid">
+                <section class="editorial-card" aria-labelledby="input-heading">
+                    <div class="card-head">
+                        <h2 id="input-heading">Metin ve Ayarlar</h2>
+                        <div class="head-actions">
+                            <label class="btn btn-sm file-label">
+                                <span>Dosya Aç</span>
+                                <input type="file" id="file-input" accept=".txt,.md,.csv,.tex,text/plain">
+                            </label>
+                            <button type="button" id="clear-btn" class="btn btn-sm">Temizle</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid" aria-label="Metin istatistikleri">
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-chars">0</span>
+                            <span class="stat-label">Karakter</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-nospace">0</span>
+                            <span class="stat-label">Boşluksuz</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-letters">0</span>
+                            <span class="stat-label">Harf</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-words">0</span>
+                            <span class="stat-label">Kelime</span>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="source-text">Bölünecek Metin</label>
+                        <textarea id="source-text" name="source_text" placeholder="Metni buraya yapıştırın veya yukarıdan .txt dosyası seçin..."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label id="presets-label">Hazır Site ve Sınır Şablonları</label>
+                        <div class="preset-scroll" role="group" aria-labelledby="presets-label" id="preset-list">
+                            <button type="button" class="chip" data-preset="custom" aria-pressed="true">Özel Sınır</button>
+                            <button type="button" class="chip" data-preset="duplichecker" aria-pressed="false">DupliChecker · 1000 kelime</button>
+                            <button type="button" class="chip" data-preset="smallseotools" aria-pressed="false">SmallSEOTools · 1000 kelime</button>
+                            <button type="button" class="chip" data-preset="plagdetector" aria-pressed="false">PlagiarismDetector · 1000 kelime</button>
+                            <button type="button" class="chip" data-preset="editpad" aria-pressed="false">Editpad · 1000 kelime</button>
+                            <button type="button" class="chip" data-preset="quillbot" aria-pressed="false">QuillBot · 1200 kelime</button>
+                            <button type="button" class="chip" data-preset="zerogpt" aria-pressed="false">ZeroGPT · 15.000 karakter</button>
+                            <button type="button" class="chip" data-preset="sms160" aria-pressed="false">160 karakter</button>
+                        </div>
+                    </div>
+
+                    <fieldset>
+                        <legend>Bölme Birimi</legend>
+                        <div class="segmented">
+                            <div class="seg-opt">
+                                <input type="radio" name="unit" id="unit-chars" value="chars" checked>
+                                <label for="unit-chars">Karakter</label>
+                            </div>
+                            <div class="seg-opt">
+                                <input type="radio" name="unit" id="unit-nospace" value="nospace">
+                                <label for="unit-nospace">Boşluksuz</label>
+                            </div>
+                            <div class="seg-opt">
+                                <input type="radio" name="unit" id="unit-letters" value="letters">
+                                <label for="unit-letters">Harf</label>
+                            </div>
+                            <div class="seg-opt">
+                                <input type="radio" name="unit" id="unit-words" value="words">
+                                <label for="unit-words">Kelime</label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="limit-input" id="limit-label">Parça Başına Maksimum Karakter</label>
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" id="limit-input" name="limit" value="1000" enterkeyhint="done">
+                        </div>
+
+                        <div class="field">
+                            <label for="site-select">Test Edilecek Site (İsteğe Bağlı)</label>
+                            <select id="site-select" name="target_site">
+                                <option value="">Sadece kopyala (site açma)</option>
+                                <option value="https://www.duplichecker.com/">DupliChecker</option>
+                                <option value="https://smallseotools.com/plagiarism-checker/">SmallSEOTools</option>
+                                <option value="https://plagiarismdetector.net/">PlagiarismDetector</option>
+                                <option value="https://www.editpad.org/tool/plagiarism-checker">Editpad</option>
+                                <option value="https://quillbot.com/ai-content-detector">QuillBot</option>
+                                <option value="https://www.zerogpt.com/">ZeroGPT</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="check-row">
+                        <input type="checkbox" id="preserve-words" checked>
+                        <label for="preserve-words">Kelime ve cümle bütünlüğünü koru</label>
+                    </div>
+
+                    <div class="check-row">
+                        <input type="checkbox" id="prefix-index">
+                        <label for="prefix-index">Her parçanın başına sıra etiketi ekle ([1/N])</label>
+                    </div>
+                </section>
+
+                <section aria-labelledby="output-heading">
+                    <div class="card-head">
+                        <h2 id="output-heading">Bölünmüş Parçalar (<span id="chunk-total">0</span>)</h2>
+                        <div class="head-actions">
+                            <button type="button" id="export-txt-btn" class="btn btn-sm" disabled>.txt İndir</button>
+                            <button type="button" id="reset-done-btn" class="btn btn-sm">İşaretleri Sıfırla</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-box" id="progress-wrap" hidden>
+                        <div class="progress-top">
+                            <span id="progress-text">0 / 0 parça kontrol edildi</span>
+                            <span id="progress-pct">%0</span>
+                        </div>
+                        <div class="progress-bar" aria-hidden="true">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div id="chunks-container" class="chunks-list" aria-live="polite">
+                        <div class="empty-state">
+                            <strong>Henüz metin girilmedi</strong>
+                            <p>Metni yapıştırdığınızda parçalar burada anında oluşur.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="links">
+                <a href="privacy.html">Gizlilik Politikası (Şaka Değil)</a>
+                <a href="terms.html">Kullanım Şartları</a>
+            </div>
+            <p>&copy; 2026 Asu. Tüm hakları ve tarihsel gerçeklikleri saklıdır.</p>
+            <div class="spritefusion-wrap">
+                <a
+                    id="spritefusion-destroy-link"
+                    href="https://destroy.spritefusion.com/?from=badge&url=emirberasoguk.github.io/asu/metin-bolucu.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="spritefusion-badge"
+                    title="Bu siteyi SpriteFusion ile parçala!"
+                >
+                    <span class="spritefusion-dot" aria-hidden="true"></span>
+                    <span>Destroy This Website · SpriteFusion ↗</span>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <div class="bottom-dock">
+        <div class="bottom-dock-inner">
+            <div class="dock-status" id="dock-status">Metin bekleniyor</div>
+            <span class="copy-wrap">
+                <button type="button" id="copy-next-btn" class="btn btn-primary" disabled>
+                    Sıradakini Kopyala
+                </button>
+                <span class="copy-tip" role="status"></span>
+            </span>
+        </div>
+    </div>
+
+    <div id="global-live" class="sr-only" role="status" aria-live="polite"></div>
+
+    <script>
+        (() => {
+            const STORAGE_KEY = 'asu-metin-bolucu-v1';
+
+            const PRESETS = {
+                custom: { unit: null, limit: null, site: null },
+                duplichecker: { unit: 'words', limit: 1000, site: 'https://www.duplichecker.com/' },
+                smallseotools: { unit: 'words', limit: 1000, site: 'https://smallseotools.com/plagiarism-checker/' },
+                plagdetector: { unit: 'words', limit: 1000, site: 'https://plagiarismdetector.net/' },
+                editpad: { unit: 'words', limit: 1000, site: 'https://www.editpad.org/tool/plagiarism-checker' },
+                quillbot: { unit: 'words', limit: 1200, site: 'https://quillbot.com/ai-content-detector' },
+                zerogpt: { unit: 'chars', limit: 15000, site: 'https://www.zerogpt.com/' },
+                sms160: { unit: 'chars', limit: 160, site: '' }
+            };
+
+            const UNIT_LABELS = {
+                chars: 'Parça Başına Maksimum Karakter',
+                nospace: 'Parça Başına Maksimum Boşluksuz Karakter',
+                letters: 'Parça Başına Maksimum Harf',
+                words: 'Parça Başına Maksimum Kelime'
+            };
+
+            const sourceEl = document.getElementById('source-text');
+            const limitEl = document.getElementById('limit-input');
+            const limitLabelEl = document.getElementById('limit-label');
+            const siteSelectEl = document.getElementById('site-select');
+            const preserveWordsEl = document.getElementById('preserve-words');
+            const prefixIndexEl = document.getElementById('prefix-index');
+            const fileInputEl = document.getElementById('file-input');
+            const clearBtn = document.getElementById('clear-btn');
+            const exportTxtBtn = document.getElementById('export-txt-btn');
+            const resetDoneBtn = document.getElementById('reset-done-btn');
+            const copyNextBtn = document.getElementById('copy-next-btn');
+            const chunksContainer = document.getElementById('chunks-container');
+            const chunkTotalEl = document.getElementById('chunk-total');
+            const heroSummaryPill = document.getElementById('hero-summary-pill');
+            const progressWrap = document.getElementById('progress-wrap');
+            const progressText = document.getElementById('progress-text');
+            const progressPct = document.getElementById('progress-pct');
+            const progressFill = document.getElementById('progress-fill');
+            const dockStatus = document.getElementById('dock-status');
+            const globalLive = document.getElementById('global-live');
+            const presetButtons = Array.from(document.querySelectorAll('#preset-list .chip'));
+            const unitRadios = Array.from(document.querySelectorAll('input[name="unit"]'));
+
+            const statChars = document.getElementById('stat-chars');
+            const statNoSpace = document.getElementById('stat-nospace');
+            const statLetters = document.getElementById('stat-letters');
+            const statWords = document.getElementById('stat-words');
+
+            const spriteLink = document.getElementById('spritefusion-destroy-link');
+            if (spriteLink && (location.protocol === 'http:' || location.protocol === 'https:')) {
+                spriteLink.href = `https://destroy.spritefusion.com/?from=badge&url=${encodeURIComponent(location.href)}`;
+            }
+
+            const letterRegex = (() => {
+                try {
+                    return new RegExp('\\p{L}', 'u');
+                } catch {
+                    return /[A-Za-zÇĞİÖŞÜçğıöşü]/;
+                }
+            })();
+
+            const segmenter = typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
+                ? new Intl.Segmenter('tr', { granularity: 'grapheme' })
+                : null;
+
+            function toGraphemes(text) {
+                if (!text) return [];
+                if (segmenter) {
+                    return Array.from(segmenter.segment(text), (s) => s.segment);
+                }
+                return Array.from(text);
+            }
+
+            function countMetrics(text) {
+                const graphemes = toGraphemes(text);
+                let chars = graphemes.length;
+                let noSpace = 0;
+                let letters = 0;
+                for (let i = 0; i < graphemes.length; i++) {
+                    const g = graphemes[i];
+                    if (!/\s/.test(g)) noSpace++;
+                    if (letterRegex.test(g)) letters++;
+                }
+                const trimmed = text.trim();
+                const words = trimmed ? trimmed.split(/\s+/).length : 0;
+                return { chars, noSpace, letters, words };
+            }
+
+            function unitCost(g, unit) {
+                if (unit === 'chars') return 1;
+                if (unit === 'nospace') return /\s/.test(g) ? 0 : 1;
+                if (unit === 'letters') return letterRegex.test(g) ? 1 : 0;
+                return 1;
+            }
+
+            function splitByWords(text, limit) {
+                const trimmed = text.trim();
+                if (!trimmed) return [];
+                const tokens = trimmed.match(/\S+\s*/g) || [];
+                const chunks = [];
+                let current = '';
+                let wordCount = 0;
+
+                for (let i = 0; i < tokens.length; i++) {
+                    current += tokens[i];
+                    wordCount++;
+                    if (wordCount >= limit) {
+                        chunks.push(current.trim());
+                        current = '';
+                        wordCount = 0;
+                    }
+                }
+                if (current.trim()) {
+                    chunks.push(current.trim());
+                }
+                return chunks;
+            }
+
+            function splitByGraphemeMetric(text, limit, unit, preserveWords) {
+                const graphemes = toGraphemes(text);
+                if (!graphemes.length) return [];
+
+                const chunks = [];
+                let start = 0;
+
+                while (start < graphemes.length) {
+                    while (start < graphemes.length && /\s/.test(graphemes[start])) {
+                        start++;
+                    }
+                    if (start >= graphemes.length) break;
+
+                    let count = 0;
+                    let i = start;
+                    let lastSpace = -1;
+                    let lastSentenceEnd = -1;
+
+                    while (i < graphemes.length) {
+                        const g = graphemes[i];
+                        const cost = unitCost(g, unit);
+                        if (count + cost > limit && count > 0) {
+                            break;
+                        }
+                        count += cost;
+                        if (/\s/.test(g)) {
+                            lastSpace = i;
+                        } else if ((g === '.' || g === '!' || g === '?') && (i + 1 >= graphemes.length || /\s/.test(graphemes[i + 1]))) {
+                            lastSentenceEnd = i + 1;
+                        }
+                        i++;
+                    }
+
+                    let end = i;
+
+                    if (preserveWords && i < graphemes.length) {
+                        const span = i - start;
+                        if (lastSentenceEnd > start && (lastSentenceEnd - start) >= span * 0.72) {
+                            end = lastSentenceEnd;
+                        } else if (lastSpace > start) {
+                            end = lastSpace;
+                        }
+                    }
+
+                    if (end <= start) {
+                        end = Math.min(start + 1, graphemes.length);
+                    }
+
+                    const sliceText = graphemes.slice(start, end).join('').trim();
+                    if (sliceText) {
+                        chunks.push(sliceText);
+                    }
+                    start = end;
+                }
+
+                return chunks;
+            }
+
+            function splitText(text, unit, limit, preserveWords) {
+                if (!text || !text.trim()) return [];
+                const safeLimit = Math.max(1, Math.floor(Number(limit) || 1));
+                if (unit === 'words') {
+                    return splitByWords(text, safeLimit);
+                }
+                return splitByGraphemeMetric(text, safeLimit, unit, preserveWords);
+            }
+
+            let state = {
+                text: '',
+                unit: 'chars',
+                limit: 1000,
+                preserveWords: true,
+                prefixIndex: false,
+                site: '',
+                preset: 'custom',
+                doneIndices: []
+            };
+
+            let currentChunks = [];
+            const timers = new WeakMap();
+            let lastMessage = '';
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (typeof parsed.text === 'string') state.text = parsed.text;
+                    if (['chars', 'nospace', 'letters', 'words'].includes(parsed.unit)) state.unit = parsed.unit;
+                    if (Number(parsed.limit) > 0) state.limit = Math.floor(Number(parsed.limit));
+                    if (typeof parsed.preserveWords === 'boolean') state.preserveWords = parsed.preserveWords;
+                    if (typeof parsed.prefixIndex === 'boolean') state.prefixIndex = parsed.prefixIndex;
+                    if (typeof parsed.site === 'string') state.site = parsed.site;
+                    if (typeof parsed.preset === 'string') state.preset = parsed.preset;
+                    if (Array.isArray(parsed.doneIndices)) state.doneIndices = parsed.doneIndices;
+                } catch {}
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch {}
+            }
+
+            function syncControlsFromState() {
+                sourceEl.value = state.text;
+                limitEl.value = String(state.limit);
+                preserveWordsEl.checked = state.preserveWords;
+                prefixIndexEl.checked = state.prefixIndex;
+                siteSelectEl.value = state.site;
+                unitRadios.forEach((r) => {
+                    r.checked = r.value === state.unit;
+                });
+                limitLabelEl.textContent = UNIT_LABELS[state.unit];
+                presetButtons.forEach((btn) => {
+                    btn.setAttribute('aria-pressed', btn.dataset.preset === state.preset ? 'true' : 'false');
+                });
+            }
+
+            function legacyCopy(text) {
+                const previousFocus = document.activeElement;
+                const field = Object.assign(document.createElement('textarea'), { value: text });
+                field.setAttribute('readonly', '');
+                field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+                document.body.append(field);
+                field.select();
+                field.setSelectionRange(0, field.value.length);
+                try {
+                    return document.execCommand('copy');
+                } catch {
+                    return false;
+                } finally {
+                    field.remove();
+                    if (previousFocus && typeof previousFocus.focus === 'function') {
+                        previousFocus.focus({ preventScroll: true });
+                    }
+                }
+            }
+
+            async function writeClipboard(text) {
+                if (!text) return false;
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        return true;
+                    } catch {
+                        return legacyCopy(text);
+                    }
+                }
+                return legacyCopy(text);
+            }
+
+            function reportCopy(button, ok) {
+                const tip = button.nextElementSibling;
+                clearTimeout(timers.get(button));
+                button.removeAttribute('data-copied');
+                button.removeAttribute('data-failed');
+
+                let message = ok ? 'Kopyalandı' : 'Kopyalanamadı';
+                if (message === lastMessage) message += '\u00A0';
+                lastMessage = message;
+
+                if (tip) tip.textContent = '';
+                void button.offsetWidth;
+                button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+                requestAnimationFrame(() => {
+                    if (tip) tip.textContent = message;
+                    globalLive.textContent = message;
+                });
+
+                timers.set(button, setTimeout(() => {
+                    button.removeAttribute('data-copied');
+                    button.removeAttribute('data-failed');
+                    if (tip) tip.textContent = '';
+                }, 2000));
+            }
+
+            function markDone(index, done = true) {
+                const set = new Set(state.doneIndices);
+                if (done) set.add(index);
+                else set.delete(index);
+                state.doneIndices = Array.from(set).sort((a, b) => a - b);
+                saveState();
+                updateProgressAndDock();
+                const card = chunksContainer.querySelector(`[data-chunk-index="${index}"]`);
+                if (card) {
+                    card.classList.toggle('is-done', done);
+                    const toggleBtn = card.querySelector('[data-action="toggle-done"]');
+                    if (toggleBtn) {
+                        toggleBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
+                        toggleBtn.textContent = done ? 'Kontrol Edildi' : 'Tamamlandı İşaretle';
+                    }
+                }
+            }
+
+            function getNextPendingIndex() {
+                const doneSet = new Set(state.doneIndices);
+                for (let i = 0; i < currentChunks.length; i++) {
+                    if (!doneSet.has(i)) return i;
+                }
+                return currentChunks.length > 0 ? 0 : -1;
+            }
+
+            function updateProgressAndDock() {
+                const total = currentChunks.length;
+                const doneSet = new Set(state.doneIndices.filter((idx) => idx >= 0 && idx < total));
+                const doneCount = doneSet.size;
+
+                const metrics = countMetrics(state.text);
+                const readMins = Math.max(1, Math.ceil(metrics.words / 180));
+                chunkTotalEl.textContent = String(total);
+                heroSummaryPill.textContent = total
+                    ? `${total} parça · ~${readMins} dk okuma`
+                    : '0 parça hazır';
+                exportTxtBtn.disabled = total === 0;
+
+                if (total === 0) {
+                    progressWrap.hidden = true;
+                    copyNextBtn.disabled = true;
+                    copyNextBtn.textContent = 'Sıradakini Kopyala';
+                    dockStatus.textContent = 'Metin bekleniyor';
+                    return;
+                }
+
+                progressWrap.hidden = false;
+                const pct = Math.round((doneCount / total) * 100);
+                progressText.textContent = `${doneCount} / ${total} parça kontrol edildi`;
+                progressPct.textContent = `%${pct}`;
+                progressFill.style.width = `${pct}%`;
+
+                copyNextBtn.disabled = false;
+                const nextIdx = getNextPendingIndex();
+                if (doneCount === total) {
+                    copyNextBtn.textContent = 'Tüm Parçalar Tamam (1. Kopyala)';
+                    dockStatus.textContent = `${total} / ${total} parça tamamlandı`;
+                } else {
+                    copyNextBtn.textContent = `${nextIdx + 1}. Parçayı Kopyala`;
+                    dockStatus.textContent = `Sıradaki: ${nextIdx + 1} / ${total}`;
+                }
+            }
+
+            function render() {
+                const metrics = countMetrics(state.text);
+                statChars.textContent = metrics.chars.toLocaleString('tr-TR');
+                statNoSpace.textContent = metrics.noSpace.toLocaleString('tr-TR');
+                statLetters.textContent = metrics.letters.toLocaleString('tr-TR');
+                statWords.textContent = metrics.words.toLocaleString('tr-TR');
+
+                const rawChunks = splitText(state.text, state.unit, state.limit, state.preserveWords);
+                currentChunks = state.prefixIndex
+                    ? rawChunks.map((c, idx) => `[${idx + 1}/${rawChunks.length}]\n${c}`)
+                    : rawChunks;
+                state.doneIndices = state.doneIndices.filter((i) => i >= 0 && i < currentChunks.length);
+                saveState();
+
+                chunksContainer.innerHTML = '';
+
+                if (currentChunks.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'empty-state';
+                    empty.innerHTML = '<strong>Henüz metin girilmedi</strong><p>Metni yapıştırdığınızda parçalar burada anında oluşur.</p>';
+                    chunksContainer.appendChild(empty);
+                    updateProgressAndDock();
+                    return;
+                }
+
+                const doneSet = new Set(state.doneIndices);
+                const frag = document.createDocumentFragment();
+
+                currentChunks.forEach((chunk, index) => {
+                    const cm = countMetrics(chunk);
+                    const isDone = doneSet.has(index);
+
+                    const card = document.createElement('article');
+                    card.className = isDone ? 'chunk-card is-done' : 'chunk-card';
+                    card.dataset.chunkIndex = String(index);
+
+                    const head = document.createElement('div');
+                    head.className = 'chunk-head';
+
+                    const meta = document.createElement('div');
+                    meta.className = 'chunk-meta';
+
+                    const badge = document.createElement('span');
+                    badge.className = 'badge';
+                    badge.textContent = `Parça ${index + 1} / ${currentChunks.length}`;
+
+                    const counts = document.createElement('span');
+                    counts.className = 'chunk-counts';
+                    counts.textContent = `${cm.words} kelime · ${cm.chars} karakter · ${cm.letters} harf`;
+
+                    meta.append(badge, counts);
+
+                    const doneBtn = document.createElement('button');
+                    doneBtn.type = 'button';
+                    doneBtn.className = 'btn btn-sm';
+                    doneBtn.dataset.action = 'toggle-done';
+                    doneBtn.dataset.index = String(index);
+                    doneBtn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+                    doneBtn.textContent = isDone ? 'Kontrol Edildi' : 'Tamamlandı İşaretle';
+
+                    head.append(meta, doneBtn);
+
+                    const body = document.createElement('div');
+                    body.className = 'chunk-body';
+                    body.textContent = chunk;
+
+                    const actions = document.createElement('div');
+                    actions.className = 'chunk-actions';
+
+                    const copyWrap = document.createElement('span');
+                    copyWrap.className = 'copy-wrap';
+
+                    const copyBtn = document.createElement('button');
+                    copyBtn.type = 'button';
+                    copyBtn.className = 'btn btn-primary btn-sm copy-button';
+                    copyBtn.dataset.action = 'copy-chunk';
+                    copyBtn.dataset.index = String(index);
+                    copyBtn.setAttribute('aria-label', `${index + 1}. parçayı kopyala`);
+                    copyBtn.innerHTML = `
+                        <span class="icon-copy" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </span>
+                        <span class="icon-check" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </span>
+                        <span>Kopyala</span>
+                    `;
+
+                    const tip = document.createElement('span');
+                    tip.className = 'copy-tip';
+                    tip.setAttribute('role', 'status');
+
+                    copyWrap.append(copyBtn, tip);
+                    actions.appendChild(copyWrap);
+
+                    if (state.site) {
+                        const openBtn = document.createElement('button');
+                        openBtn.type = 'button';
+                        openBtn.className = 'btn btn-sm';
+                        openBtn.dataset.action = 'copy-and-open';
+                        openBtn.dataset.index = String(index);
+                        openBtn.textContent = 'Kopyala ve Siteyi Aç ↗';
+                        actions.appendChild(openBtn);
+                    }
+
+                    card.append(head, body, actions);
+                    frag.appendChild(card);
+                });
+
+                chunksContainer.appendChild(frag);
+                updateProgressAndDock();
+            }
+
+            sourceEl.addEventListener('input', () => {
+                state.text = sourceEl.value;
+                state.doneIndices = [];
+                render();
+            });
+
+            unitRadios.forEach((radio) => {
+                radio.addEventListener('change', () => {
+                    if (!radio.checked) return;
+                    state.unit = radio.value;
+                    state.preset = 'custom';
+                    state.doneIndices = [];
+                    syncControlsFromState();
+                    render();
+                });
+            });
+
+            limitEl.addEventListener('input', () => {
+                const digits = limitEl.value.replace(/\D+/g, '');
+                if (limitEl.value !== digits) {
+                    limitEl.value = digits;
+                }
+                const num = Number(digits);
+                if (num >= 1) {
+                    state.limit = num;
+                    state.preset = 'custom';
+                    state.doneIndices = [];
+                    presetButtons.forEach((btn) => {
+                        btn.setAttribute('aria-pressed', btn.dataset.preset === 'custom' ? 'true' : 'false');
+                    });
+                    render();
+                }
+            });
+
+            limitEl.addEventListener('blur', () => {
+                const num = Math.max(1, Math.floor(Number(limitEl.value) || 1000));
+                limitEl.value = String(num);
+                state.limit = num;
+                render();
+            });
+
+            preserveWordsEl.addEventListener('change', () => {
+                state.preserveWords = preserveWordsEl.checked;
+                state.doneIndices = [];
+                render();
+            });
+
+            prefixIndexEl.addEventListener('change', () => {
+                state.prefixIndex = prefixIndexEl.checked;
+                render();
+            });
+
+            exportTxtBtn.addEventListener('click', () => {
+                if (!currentChunks.length) return;
+                const content = currentChunks
+                    .map((chunk, idx) => `=== PARÇA ${idx + 1} / ${currentChunks.length} ===\n${chunk}`)
+                    .join('\n\n');
+                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'bolunmus-metin.txt';
+                document.body.append(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                globalLive.textContent = 'Bölünmüş parçalar txt olarak indirildi.';
+            });
+
+            siteSelectEl.addEventListener('change', () => {
+                state.site = siteSelectEl.value;
+                saveState();
+                render();
+            });
+
+            presetButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.preset;
+                    const preset = PRESETS[key];
+                    if (!preset) return;
+                    state.preset = key;
+                    if (preset.unit) state.unit = preset.unit;
+                    if (preset.limit) state.limit = preset.limit;
+                    if (preset.site !== null) state.site = preset.site;
+                    state.doneIndices = [];
+                    syncControlsFromState();
+                    render();
+                });
+            });
+
+            fileInputEl.addEventListener('change', async (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                try {
+                    const text = await file.text();
+                    state.text = text;
+                    state.doneIndices = [];
+                    syncControlsFromState();
+                    render();
+                    globalLive.textContent = `${file.name} yüklendi.`;
+                } catch {
+                    globalLive.textContent = 'Dosya okunamadı.';
+                } finally {
+                    fileInputEl.value = '';
+                }
+            });
+
+            clearBtn.addEventListener('click', () => {
+                state.text = '';
+                state.doneIndices = [];
+                syncControlsFromState();
+                render();
+                sourceEl.focus();
+            });
+
+            resetDoneBtn.addEventListener('click', () => {
+                state.doneIndices = [];
+                saveState();
+                render();
+            });
+
+            chunksContainer.addEventListener('click', async (e) => {
+                const btn = e.target.closest('button[data-action]');
+                if (!btn) return;
+                const action = btn.dataset.action;
+                const index = Number(btn.dataset.index);
+                if (!Number.isInteger(index) || index < 0 || index >= currentChunks.length) return;
+
+                if (action === 'toggle-done') {
+                    const isCurrentlyDone = state.doneIndices.includes(index);
+                    markDone(index, !isCurrentlyDone);
+                    return;
+                }
+
+                if (action === 'copy-chunk') {
+                    const ok = await writeClipboard(currentChunks[index]);
+                    reportCopy(btn, ok);
+                    if (ok) markDone(index, true);
+                    return;
+                }
+
+                if (action === 'copy-and-open') {
+                    const ok = await writeClipboard(currentChunks[index]);
+                    if (ok) {
+                        markDone(index, true);
+                        globalLive.textContent = `${index + 1}. parça kopyalandı, site açılıyor.`;
+                    }
+                    if (state.site) {
+                        window.open(state.site, '_blank', 'noopener,noreferrer');
+                    }
+                }
+            });
+
+            copyNextBtn.addEventListener('click', async () => {
+                if (!currentChunks.length) return;
+                const nextIdx = getNextPendingIndex();
+                const text = currentChunks[nextIdx];
+                const ok = await writeClipboard(text);
+                reportCopy(copyNextBtn, ok);
+                if (ok) {
+                    markDone(nextIdx, true);
+                    const card = chunksContainer.querySelector(`[data-chunk-index="${nextIdx}"]`);
+                    if (card) {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                }
+            });
+
+            loadState();
+            syncControlsFromState();
+            render();
+        })();
+    </script>
+</body>
+</html>

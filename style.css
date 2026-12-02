@@ -216,7 +216,14 @@ footer .links {
 @media (max-width: 768px) {
   header {
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    padding: 2rem 0;
+    margin-bottom: 2.5rem;
+  }
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem 1.35rem;
   }
   .photo-gallery {
     grid-template-columns: 1fr;
